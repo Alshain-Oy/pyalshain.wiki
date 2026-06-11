@@ -12,6 +12,8 @@ All messages are fixed to 10 bytes in length
 | ADDR | OP |     PAYLOAD      |
 
  * ADDR = device address, 1 .. 253
+     * 0 = broadcast address, all devices receive message, but do not respond
+     * 254, 255 = reserved for device-specific use
  * OP = Operation, MSB is set if message is a response
  * PAYLOAD = 8 bytes of payload
 
