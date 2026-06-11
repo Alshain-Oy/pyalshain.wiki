@@ -52,7 +52,7 @@ dev.read( alshain.Pica.Parameters.STATUS ) # Status = 0 -> Ok, Status = 1 -> Err
 # PULSE_BIAS + PULSE_AMPLITUDE < 4095
 # (defaults: PULSE_BIAS = 1024, PULSE_AMPLITUDE = 2048)
 dev.write( alshain.Pica.Parameters.PULSE_BIAS, 1024 ) # Set pulse bias to 1024 -> I_low = 1024
-dev.write( alshain.Pica.Parameters.PULSE_AMPLITUDE, 2048 ) # Set pulse amplitude to 2048, ie. I_high = 1024 + 2048 = 3072
+dev.write( alshain.Pica.Parameters.PULSE_AMPLITUDE, 2048 ) # Set pulse amplitude to 2048
 
 # Measurement range can be adjusted to better match measured signal values (default: ±1024 mV)
 dev.write( alshain.Pica.Parameters.MEASUREMENT_RANGE, alshain.Pica.Options.RANGE_1024MV ) # Set range to ±1024 mV
