@@ -1,6 +1,6 @@
 Welcome to the pyalshain wiki!
 
-[ADAPT specfication](ADAPT)
+[ADAPT specifications](ADAPT)
 
  - [Pica](Pica)
  - [Signal multiplexer](Signal-multiplexer)
