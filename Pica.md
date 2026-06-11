@@ -1,5 +1,10 @@
 # Alshain Pica photometry system readout
 
+## Install required packages
+```
+python -mpip install pyserial alshain
+```
+
 ## Quick start
 ```python
 import alshain
