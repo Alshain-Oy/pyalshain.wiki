@@ -60,5 +60,44 @@ Response:
 For floating point values, the VALUE field is treated as 32 bit floating point number
 
 
+-- WRITE MEM (OP = 0x19) --
+Write to non-volatile memory
+
+Request:
+|   0  |  1   | 2 3 4 5 | 6 8 9 10 |
+| ADDR | 0x19 |   KEY   |   VALUE  |
+
+ * KEY = 32 bit unsigned value
+ * VALUE = 32 bit signed value
+
+Response:
+|   0  |  1   | 2 3 4 5 | 6 8 9 10 |
+| ADDR | 0x99 |   KEY   |   VALUE  |
+
+ * KEY = 32 bit unsigned value ( which key was written )
+ * VALUE = 32 bit signed value ( which value was written )
+
+For floating point values, the VALUE field is treated as 32 bit floating point number
+
+-- READ MEM (OP = 0x20) --
+Read from non-volatile memory
+
+Request:
+|   0  |  1   | 2 3 4 5 | 6 8 9 10 |
+| ADDR | 0x20 |   KEY   |   VALUE  |
+
+ * KEY = 32 bit unsigned value
+ * VALUE = 32 bit signed value
+
+Response:
+|   0  |  1   | 2 3 4 5 | 6 8 9 10 |
+| ADDR | 0xA0 |   KEY   |   VALUE  |
+
+ * KEY = 32 bit unsigned value ( which key was written )
+ * VALUE = 32 bit signed value ( which value was written )
+
+For floating point values, the VALUE field is treated as 32 bit floating point number
+
+
 
 ```
