@@ -45,17 +45,18 @@ t0 = time.time()
 try:
    # Poll results every 5 seconds
    with open( "output.csv", 'w' ) as handle:
-      value = dev.read( alshain.Pica.Parameters.RESULT )
-      t = time.time() - t0
-      
-      # Store to file
-      print( t, result, file = handle )
-      
-      # Print to terminal
-      print( t, result, file = sys.stderr )
-      
-      # Wait for 5s
-      time.sleep( 5.0 )
+      while True:
+         value = dev.read( alshain.Pica.Parameters.RESULT )
+         t = time.time() - t0
+         
+         # Store to file
+         print( t, result, file = handle )
+         
+         # Print to terminal
+         print( t, result, file = sys.stderr )
+         
+         # Wait for 5s
+         time.sleep( 5.0 )
 except KeyboardInterrupt:
    pass
 
