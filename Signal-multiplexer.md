@@ -49,7 +49,7 @@ try:
                 pica.write( alshain.Pica.Parameters.PULSE_ENABLE, 0) # Stop measurement
                 mux.write( alshain.SignalMultiplexer.Parameters.CHANNEL, channel ) # Select channel
                 pica.write( alshain.Pica.Parameters.PULSE_ENABLE, 1) # Start measurement (resets lowpass filter)
-                time.sleep( 0.7 ) # Wait lowpass filter to stabilise
+                time.sleep( 1.0 ) # Wait lowpass filter to stabilise
                 results.append( pica.read( alshain.Pica.Parameters.RESULT ) ) # Read measurement
             
             # Write to log file                
