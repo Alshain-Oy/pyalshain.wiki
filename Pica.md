@@ -23,6 +23,47 @@ dev.write( alshain.Pica.Parameters.PULSE_ENABLE, 1 )
 print( dev.read( alshain.Pica.Parameters.RESULT ) )
 ```
 
+### Simple logger
+```python
+import alshain
+import serial
+import sys
+import time
+
+# Serial port as first command line parameter
+com = serial.Serial( sys.argv[1], alshain.BAUDRATE, timeout = 0.25 )
+
+dev = alshain.Pica( com, address = 1 )
+
+# Enable photometer source
+dev.write( alshain.Pica.Parameters.PULSE_ENABLE, 1 )
+
+# Start time
+t0 = time.time()
+
+# Loop ends with ctrl-c
+try:
+   # Poll results every 5 seconds
+   with open( "output.csv", 'w' ) as handle:
+      value = dev.read( alshain.Pica.Parameters.RESULT )
+      t = time.time() - t0
+      
+      # Store to file
+      print( t, result, file = handle )
+      
+      # Print to terminal
+      print( t, result, file = sys.stderr )
+      
+      # Wait for 5s
+      time.sleep( 5.0 )
+except KeyboardInterrupt:
+   pass
+
+com.close()
+```
+
+
+
 ## Parameters
 ```python
 # Pica measures constantly, measurement loop can be started and stopped
