@@ -15,7 +15,57 @@ import sys
 com = serial.Serial( sys.argv[1], alshain.BAUDRATE, timeout = 0.25 )
 
 dev = alshain.Peregrine2( com, address = 1 )
+
+# Axis A is using a stepper motor
+dev.write( alshain.Peregrine2.Parameters.MODULE_A, alshain.Peregrine2.Options.MODULE_STEPPER )
+
+# Enable axis A so motor is powered and it can move
+dev.enable_a( True )
+
+# Move axis
+dev.move_a( pos = 10000, speed = 1000, accel = 2000 )
+
+# Query current position etc
+print( dev.status_a() )
+
 ```
+## Usage
+```python
+
+# Axis must be enabled before servo loop starts to control it
+# Disabling an axis powers down motor, encoder readings are still tracked
+dev.enable_a( True )
+dev.enable_b( True )
+
+
+# Query current status
+dev.status_a()
+dev.status_b()
+
+# Status tuple
+# status[0] = position
+# status[1] = velocity
+# status[2] = flags
+#  status[2]["RUNNING"] # Is commanded path is executing (ie. motor running)
+#  status[2]["LIMIT+"] # State of limit+ switch
+#  status[2]["LIMIT-"] # State of limit+ switch
+#  status[2]["INPOS"] # Is position within servo loop tolerance
+#  status[2]["EMG_STOP"] # State of emergency stop input
+
+
+# Issue a movement command:
+# pos = absolute target position in encoder steps
+# speed = max speed in encoder steps / s
+# accel = max acceleration in encode steps / s²
+dev.move_a(pos = 1000, speed = 10000, accel = 10000)
+dev.move_b(pos = 1000, speed = 10000, accel = 10000)
+
+# Overwrite axis current position (when homed, etc.)
+dev.set_position_a( position = 0 )
+dev.set_position_b( position = 0 )
+
+```
+
 
 ## Parameters
 ```python
