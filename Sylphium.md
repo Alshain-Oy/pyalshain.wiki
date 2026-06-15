@@ -43,7 +43,9 @@ laser.enable_output( False )
 laser.write( alshain.Sylphium.Parameters.I_LIMIT, 0.2) # Set current limit to 0.2A
 laser.write( alshain.Sylphium.Parameters.V_SET, 5.0 ) # Set diode supply voltage to 5V
 laser.write( alshain.Sylphium.Parameters.TRIG_LVL, 0.025 ) # Set internal trigger level to 25mA
-laser.write( alshain.Sylphium.Parameters.IRANGE, alshain.Sylphium.Options.IRANGE_300mA ) # Set operating range to 300mA
+
+# Set operating range to 300mA
+laser.write( alshain.Sylphium.Parameters.IRANGE, alshain.Sylphium.Options.IRANGE_300mA ) 
 
 # Enable main power supply
 laser.enable_main_power( True ) # enables main power supply but not the drive circuitry
