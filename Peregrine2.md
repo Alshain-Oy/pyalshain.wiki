@@ -150,7 +150,7 @@ dev.write( alshain.Peregrine2.Parameters.MOTOR_DIR_B, -1 )
 dev.write( alshain.Peregrine2.Parameters.ERROR_GAIN_A, 20.0) # Default = 20.0
 dev.write( alshain.Peregrine2.Parameters.LQR_K0_A, 0.57917087 ) # Default = 0.57917087
 dev.write( alshain.Peregrine2.Parameters.LQR_K1_A, 1.54562698 ) # Default = 1.54562698
-dev.write( alshain.Peregrine2.Parameters.DEADZONE_A, 100 ) # Tolerance of servo loop (default = 100, in encoder steps)
+dev.write( alshain.Peregrine2.Parameters.DEADZONE_A, 100 ) # Tolerance of servo loop (default = 100 [steps])
 dev.write( alshain.Peregrine2.Parameters.SLEWRATE_A, 3000.0 ) # Maximum step rate change per servo loop
 
 # Same default values for axis B
