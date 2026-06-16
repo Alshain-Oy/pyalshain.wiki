@@ -142,20 +142,36 @@ dev.write( alshain.Peregrine2.Parameters.DRIVE_CFG_B, 0x02 )
 dev.write( alshain.Peregrine2.Parameters.MOTOR_DIR_A, 1 )
 dev.write( alshain.Peregrine2.Parameters.MOTOR_DIR_B, -1 )
 
-# Servo loop parameters, Peregrine2 uses a LQR for control
-dev.write( alshain.Peregrine2.Parameters.ERROR_GAIN_A )
-dev.write( alshain.Peregrine2.Parameters.LQR_K0_A )
-dev.write( alshain.Peregrine2.Parameters.LQR_K1_A )
-dev.write( alshain.Peregrine2.Parameters.DEADZONE_A )
-dev.write( alshain.Peregrine2.Parameters.SLEWRATE_A )
+# Servo loop parameters, Peregrine2 uses a LQR for control (normalised so that B1 = 1)
+# err = (target - current_position) * error_gain
+# vel_est = velocity estimate from tracking loop
+# f_out = err * K0 + vel_est * K1
 
-dev.write( alshain.Peregrine2.Parameters.ERROR_GAIN_B )
-dev.write( alshain.Peregrine2.Parameters.LQR_K0_B )
-dev.write( alshain.Peregrine2.Parameters.LQR_K1_B )
-dev.write( alshain.Peregrine2.Parameters.DEADZONE_B )
-dev.write( alshain.Peregrine2.Parameters.SLEWRATE_B )
+dev.write( alshain.Peregrine2.Parameters.ERROR_GAIN_A, 20.0) # Default = 20.0
+dev.write( alshain.Peregrine2.Parameters.LQR_K0_A, 0.57917087 ) # Default = 0.57917087
+dev.write( alshain.Peregrine2.Parameters.LQR_K1_A, 1.54562698 ) # Default = 1.54562698
+dev.write( alshain.Peregrine2.Parameters.DEADZONE_A, 100 ) # Tolerance of servo loop (default = 100, in encoder steps)
+dev.write( alshain.Peregrine2.Parameters.SLEWRATE_A, 3000.0 ) # Maximum step rate change per servo loop
 
-dev.read( alshain.Peregrine2.Parameters.EMG_STOP )
+# Same default values for axis B
+dev.write( alshain.Peregrine2.Parameters.ERROR_GAIN_B, 20.0 )
+dev.write( alshain.Peregrine2.Parameters.LQR_K0_B, 0.57917087 )
+dev.write( alshain.Peregrine2.Parameters.LQR_K1_B, 1.54562698 )
+dev.write( alshain.Peregrine2.Parameters.DEADZONE_B, 100 )
+dev.write( alshain.Peregrine2.Parameters.SLEWRATE_B, 3000.0 )
+
+# Precomputed estimates for K0 and K1 for stepper motors
+# Microstepping  Encoder steps per rev
+#     1/8               8192             -> K0 = 0.12037854, K1 = 0.31540801
+#     1/16              8192             -> K0 = 0.23881568, K1 = 0.62721283
+#     1/32              8192             -> K0 = 0.46333292, K1 = 1.22781125
+#     1/64              8192             -> K0 = 0.83961247, K1 = 2.29196417
+#     1/8               4096             -> K0 = 0.23881568, K1 = 0.62721283
+#     1/16              4096             -> K0 = 0.46333292, K1 = 1.22781125
+#     1/32              4096             -> K0 = 0.83961247, K1 = 2.29196417
+#     1/64              4096             -> K0 = 1.32623841, K1 = 3.90157956
+
+dev.read( alshain.Peregrine2.Parameters.EMG_STOP ) # State of the emg stop input
 # Peregrine sets EMG_STOP_LATCH to 1 when emergency stop activated. User must clear it manually.
 # Clears also in power loss
 dev.read( alshain.Peregrine2.Parameters.EMG_STOP_LATCH )
