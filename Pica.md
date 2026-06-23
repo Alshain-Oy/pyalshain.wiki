@@ -1,5 +1,7 @@
 # Alshain Pica photometry system readout
 
+[Browser-based user interface for Pica](https://vesta.alshain.space/pica-web/)
+
 ## Install required packages
 ```
 python -mpip install pyserial alshain
