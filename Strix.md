@@ -19,7 +19,7 @@ import sys
 com = serial.Serial( sys.argv[1], alshain.BAUDRATE, timeout = 10.0 )
 
 # Connect to SMU with address = 1 (default)
-smu = Alshain.Strix( com, address = 1 )
+smu = alshain.Strix( com, address = 1 )
 
 # Measure both voltage and current
 voltage, current = smu.measure()
